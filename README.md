@@ -16,9 +16,9 @@ The project was built **engine-first, spec-second, agent-third**:
 
 2. **Scaffolded the Expo app by hand.** Ran `create-expo-app` to generate the mobile shell, then confirmed it booted on device before any agent touched the repo. Keeping this step human-controlled meant the agent would always be layering onto a known-good foundation rather than generating boilerplate it couldn't verify ran.
 
-3. **Wrote [AGENTS.md](AGENTS.md) as the project spec, added it to project root.** It contains those engine functions verbatim, plus the architecture contract: a monorepo where `@ttt/engine` stays dependency-free, all reusable React lives in `@ttt/ui`, and each app is a thin shell that injects only its platform-specific pieces (the GL canvas, bundled asset URIs). The spec encodes the rules an agent must not break - e.g. the scene never imports a Canvas, the HUD uses only React Native primitives, peer dependencies keep one copy of React/three.
+3. **Wrote [AGENTS.md](https://github.com/BOXNYC/tic-tac-toe/blob/main/AGENTS.md) as the project spec, added it to project root.** It contains those engine functions verbatim, plus the architecture contract: a monorepo where `@ttt/engine` stays dependency-free, all reusable React lives in `@ttt/ui`, and each app is a thin shell that injects only its platform-specific pieces (the GL canvas, bundled asset URIs). The spec encodes the rules an agent must not break - e.g. the scene never imports a Canvas, the HUD uses only React Native primitives, peer dependencies keep one copy of React/three.
 
-4. **Told Claude Code to build it,** with AGENTS.md complete (after many edits) as Claud's loaded context. The agent scaffolded the workspace around the existing Expo app, implemented the packages to spec, wrote the engine's test suite, then iterated feature by feature from short prompts: orbit controls with an intro fly-in, drop-and-bounce piece physics, PBR materials (leather, stone, chrome), a visible blurred HDRI skybox, shadows, the win animation, and the settings HUD.
+4. **Told Claude Code to build it,** with [AGENTS.md](https://github.com/BOXNYC/tic-tac-toe/blob/main/AGENTS.md) complete (after many edits) as Claud's loaded context. The agent scaffolded the workspace around the existing Expo app, implemented the packages to spec, wrote the engine's test suite, then iterated feature by feature from short prompts: orbit controls with an intro fly-in, drop-and-bounce piece physics, PBR materials (leather, stone, chrome), a visible blurred HDRI skybox, shadows, the win animation, and the settings HUD.
 
 All textures/HDRIs are CC0 from [Poly Haven](https://polyhaven.com), bundled locally in `apps/mobile/assets/textures/` - nothing loads from the network, so development works fully offline.
 
@@ -60,10 +60,10 @@ Tap a cell to place your mark. Drag anywhere to orbit the camera. The ⚙️ but
 
 Note: Overtime, all functions have be completely re-writen and type-safe using shared types inside the engine package.
 
-## Prompt to build spec (AGENTS.md)
+## Prompt to build spec ([AGENTS.md](https://github.com/BOXNYC/tic-tac-toe/blob/main/AGENTS.md))
 
 > "I'm going to build an iOS app centered around these engine functions ( in context )...
-> Create a AGENTS.md file that explains a React Native Expo app that can be set contextualized for Claude Code to build on my local machine. Notes:
+> Create a [AGENTS.md](https://github.com/BOXNYC/tic-tac-toe/blob/main/AGENTS.md) file that explains a React Native Expo app that can be set contextualized for Claude Code to build on my local machine. Notes:
 >
 > - I will run the initial React Native Expo setup, Claude Code will build off the boilerplate.
 > - Don't include the React demo
