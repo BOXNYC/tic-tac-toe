@@ -1,0 +1,23 @@
+{
+  "name": "tic-tac-toe",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace @ttt/engine && npm run build --workspace @ttt/ui",
+    "test": "npm test --workspace @ttt/engine",
+    "start": "npm run start --workspace mobile",
+    "ios": "npm run ios --workspace mobile",
+    "android": "npm run android --workspace mobile",
+    "web": "npm run web --workspace mobile"
+  },
+  "version": "1.0.0",
+  "devDependencies": {
+    "expo": "~54.0.35",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-worklets": "0.5.1"
+  }
+}
